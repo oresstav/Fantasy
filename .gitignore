@@ -1,0 +1,24 @@
+# --- ΜΥΣΤΙΚΑ: ποτέ στο GitHub ---
+dunkest_token.txt
+.env
+
+# --- Παραγόμενα αρχεία ---
+data/cache/
+data/plot_*.png
+data/projections_week*.csv
+data/next_week_defensive_targets.csv
+data/historical_projections.csv
+data/positions_unmatched.csv
+
+# --- Python / IDE ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+
+# --- Άλλα προσωρινά / βάσεις ---
+*.db
+*.xlsx
+*.parquet
