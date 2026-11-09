@@ -1,0 +1,341 @@
+player_id,api_name,team,group,position,csv_name
+3766,s. vezenkov,oly,Forward,PF,Sasha Vezenkov
+11549,j. valanciunas,zal,Center,C,Jonas Valanciunas
+4233,m. kabengele,dub,Center,C,Mfiondu Kabengele
+3770,c. moneke,czv,Forward,PF,Chima Moneke
+7201,d. bacon,dub,Forward,SF,Dwayne Bacon
+4252,j. montero,oly,Guard,PG,Jean Montero
+3791,c. jones,par,Guard,PG,Carlik Jones
+3782,n. milutinov,oly,Center,C,Nikola Milutinov
+3793,j. nwora,czv,Forward,SF,Jordan Nwora
+3812,j. hoard,mta,Forward,PF,Jaylen Hoard
+4096,m. wright,dub,Guard,PG,McKinley Wright
+3807,e. okobo,dub,Guard,SG,Elie Okobo
+3910,r. sorkin,mta,Center,PF,Roman Sorkin
+4247,c. jones,czv,Guard,PG,Chris Jones
+3926,f. petrusev,dub,Forward,PF,Filip Petrusev
+7221,a. tubelis,zal,Forward,PF,Azuolas Tubelis
+3898,a. zizic,bjk,Center,C,Ante Zizic
+3874,t. dorsey,oly,Guard,SG,Tyler Dorsey
+3790,d. musa,dub,Guard,SF,Dzanan Musa
+3810,b. colson,mta,Forward,SF,Bonzie Colson
+3899,c. edwards,zal,Guard,SG,Carsen Edwards
+4882,d. theis,mta,Center,C,Daniel Theis
+3774,t. shengelia,dub,Forward,PF,Toko Shengelia
+3808,c. miller-mcintyre,oly,Guard,PG,Codi Miller-McIntyre
+7197,o. brissett,mta,Forward,PF,Oshae Brissett
+3888,s. brown,zal,Guard,SF,Sterling Brown
+3930,y. madar,mta,Guard,PG,Yam Madar
+3870,t. jones,oly,Center,C,Tyrique Jones
+4180,d. dotson,bjk,Guard,PG,Devon Dotson
+11545,m. carr,vir,Guard,PG,Marcus Carr
+3821,d. hall,oly,Center,C,Donta Hall
+7424,a. diarra,vir,Center,C,Aliou Diarra
+8808,e. omoruyi,bjk,Forward,SF,Eugene Omoruyi
+11492,j. nowell,bjk,Guard,SG,Jaylen Nowell
+3842,s. wilbekin,bjk,Guard,PG,Scottie Wilbekin
+8721,j. butler,czv,Guard,PG,Jared Butler
+8846,t. jekiri,par,Center,C,Tonye Jekiri
+11544,t. frazier,vir,Guard,PG,Trent Frazier
+4210,a. brown,bjk,Forward,SF,Anthony Brown
+7212,d. alston jr.,vir,Forward,PF,Derrick Alston Jr.
+9064,k. edwards,vir,Forward,SF,Kessler Edwards
+11532,e. thompson,par,Guard,SG,Ethan Thompson
+4246,s. ojeleye,czv,Forward,SF,Semi Ojeleye
+8368,m. diakite,dub,Center,PF,Mamadi Diakite
+11546,b. klintman,vir,Center,PF,Bobi Klintman
+3914,n. williams-goss,zal,Guard,PG,Nigel Williams-Goss
+4360,e. fournier,oly,Guard,SF,Evan Fournier
+11543,r. bello,vir,Guard,PG,Rasheed Bello
+3907,j. blossomgame,dub,Forward,SF,Jaron Blossomgame
+3948,m. ndiaye,oly,Forward,SF,Mbaye Ndiaye
+3846,t. ward,oly,Forward,SF,Tyson Ward
+7209,l. stevens,par,Forward,SF,Lamar Stevens
+3824,l. vildoza,par,Guard,PG,Luca Vildoza
+3911,k. hayes,par,Center,C,Kevarrius Hayes
+11491,d. dejulius,bjk,Guard,PG,David DeJulius
+3940,n. weiler-babb,czv,Guard,PG,Nick Weiler-Babb
+4081,c. morgan,bjk,Forward,PF,Conor Morgan
+4164,j. motley,czv,Center,C,Johnathan Motley
+4670,s. lee,zal,Guard,PG,Saben Lee
+7204,t. leaf,mta,Forward,PF,TJ Leaf
+3981,m. diouf,vir,Center,C,Momo Diouf
+7220,e. izundu,czv,Center,C,Ebuka Izundu
+11522,k. wallace,mta,Guard,SG,Keaton Wallace
+4097,n. tanaskovic,par,Center,SF,Nikola Tanaskovic
+3905,i. lundberg,mta,Guard,PG,Iffe Lundberg
+4124,k. kokila,vir,Center,PF,Kevin Kokila
+4340,k. allman,par,Guard,SG,Kyle Allman
+7217,t. carter,czv,Guard,SG,Tyson Carter
+4280,m. blazevic,zal,Center,C,Marek Blazevic
+3776,w. gabriel,bjk,Center,C,Wenyen Gabriel
+3780,f. korkmaz,bjk,Forward,SF,Furkan Korkmaz
+3880,d. willis,par,Forward,PF,Derek Willis
+12460,d. jeffries,bjk,Forward,SG,DaQuan Jeffries
+3918,m. grigonis,zal,Forward,SF,Marius Grigonis
+3963,a. pajola,par,Guard,PG,Alessandro Pajola
+4375,a. butkevicius,zal,Forward,SF,Arnas Butkevicius
+3845,j. lauvergne,par,Center,C,Joffrey Lauvergne
+3861,t. walkup,dub,Guard,PG,Thomas Walkup
+7867,a. bacot,mta,Center,PF,Armando Bacot
+3852,e. ulanovas,zal,Forward,SF,Edgaras Ulanovas
+4084,d. sleva,zal,Forward,PF,Dustin Sleva
+3952,m. jaiteh,dub,Center,C,Mam Jaiteh
+7328,k. akobundu-ehiogu,zal,Center,C,Kaodirichi Akobundu-Ehiogu
+3942,m. lo,zal,Guard,PG,Maodo Lo
+7225,d. kramer,czv,Guard,SF,David Kramer
+3904,j. anderson,dub,Forward,SF,Justin Anderson
+8993,c. joseph,oly,Guard,PG,Cory Joseph
+11498,d. mintz,dub,Guard,SG,Davion Mintz
+4094,k. kamenjas,dub,Center,C,Kenan Kamenjas
+11523,s. hunter,mta,Center,C,Shane Hunter
+4008,m. birsen,bjk,Forward,PF,Metecan Birsen
+3886,d. hackett,vir,Guard,PG,Daniel Hackett
+3950,o. dobric,czv,Forward,SF,Ognjen Dobric
+3983,d. davidovac,czv,Forward,PF,Dejan Davidovac
+4242,d. casarin,vir,Guard,SG,Davide Casarin
+3867,k. papanikolaou,oly,Forward,SF,Kostas Papanikolaou
+3962,m. nakic,par,Forward,SF,Mario Nakic
+7216,d. bertans,dub,Forward,PF,Davis Bertans
+3830,d. sirvydis,zal,Guard,SF,Deividas Sirvydis
+11495,n. djurisic,czv,Guard,SF,Nikola Djurisic
+3971,v. marinkovic,par,Guard,SG,Vanja Marinkovic
+8623,k. kondic,dub,Guard,PG,Kosta Kondic
+3976,a. lakic,par,Forward,SF,Arijan Lakic
+3988,j. dibartolomeo,mta,Guard,SG,John DiBartolomeo
+3998,d. giedraitis,zal,Guard,PG,Dovydas Giedraitis
+4088,b. ugurlu,bjk,Guard,PG,Berk Ugurlu
+4378,w. rayman,mta,Forward,SF,Will Rayman
+7228,k. prepelic,dub,Guard,PG,Klemen Prepelic
+7241,g. lavi,mta,Forward,SF,Gur Lavi
+7246,s. miljenovic,czv,Guard,PG,Stefan Miljenovic
+7248,n. dangubic,dub,Forward,SF,Nemanja Dangubic
+7255,o. netzipoglou,oly,Guard,SF,Omiros Netzipoglou
+8681,a. nedeljkovic,czv,Forward,PG,Aleksej Nedeljkovic
+8830,f. ferrari,vir,Forward,SF,Francesco Ferrari
+9061,m. baiocchi,vir,Guard,SF,Matteo Baiocchi
+9063,a. ebo,mta,Guard,PG,Amit Ebo
+11496,a. bjelic,czv,Guard,SG,Andrej Bjelic
+11524,n. plotas,oly,Guard,SG,Nikos Plotas
+11548,t. baldasso,vir,Guard,PG,Tommaso Baldasso
+3903,e. bryant,hta,Guard,SG,Elijah Bryant
+3795,t. shorts,vbc,Guard,PG,TJ Shorts
+3769,w. tavares,rmb,Center,C,Walter Tavares
+3765,m. james,efs,Guard,PG,Mike James
+3834,n. hifi,pbb,Guard,PG,Nadir Hifi
+11487,d. saric,efs,Forward,PF,Dario Saric
+3794,k. punter,bar,Guard,SG,Kevin Punter
+3887,s. francisco,pao,Guard,PG,Sylvain Francisco
+3805,k. nunn,pao,Guard,SG,Kendrick Nunn
+3843,m. wright,mil,Center,C,Moses Wright
+3771,w. baldwin,fbt,Guard,PG,Wade Baldwin
+3857,d. oturu,hta,Center,C,Dan Oturu
+3772,f. campazzo,rmb,Guard,PG,Facundo Campazzo
+3799,z. leday,hta,Forward,PF,Zach LeDay
+3775,s. shields,fbt,Forward,SF,Shavon Shields
+3850,t. maledon,rmb,Guard,PG,Theo Maledon
+11514,p. mills,asv,Guard,PG,Patty Mills
+11526,g. yabusele,pao,Forward,PF,Guerschon Yabusele
+3787,n. hayes-davis,pao,Forward,PF,Nigel Hayes-Davis
+7202,j. robinson,bar,Guard,PG,Justin Robinson
+3785,j. nebo,bar,Center,C,Josh Nebo
+3767,s. larkin,fbt,Guard,PG,Shane Larkin
+8567,t. horton-tucker,fbt,Guard,SG,Talen Horton-Tucker
+7218,k. taylor,vbc,Forward,SF,Kam Taylor
+3777,w. clyburn,fbt,Forward,SF,Will Clyburn
+7193,v. micic,hta,Guard,PG,Vasilije Micic
+3833,a. brooks,vbc,Guard,SG,Armoni Brooks
+11507,a. coffey,hta,Forward,SF,Amir Coffey
+3820,a. peters,mil,Forward,PF,Alec Peters
+11527,t. warren,pbb,Forward,SF,TJ Warren
+7362,u. gibson,bar,Guard,PG,Umoja Gibson
+3804,t. sedekerskis,kba,Forward,PF,Tadas Sedekerskis
+3825,j. hernangomez,pao,Forward,PF,Juancho Hernangomez
+3993,m. strazel,efs,Guard,PG,Matthew Strazel
+11504,j. thiemann,bay,Center,C,Johannes Thiemann
+4675,a. blakeney,hta,Guard,SG,Antonio Blakeney
+11528,t. etienne,pbb,Guard,SG,Tyson Etienne
+8730,k. faried,kba,Center,C,Kenneth Faried
+11515,t. waters,asv,Guard,PG,Tremont Waters
+3806,d. washington,bay,Guard,PG,Duane Washington
+4712,m. bingham,fbt,Center,PF,Marcus Bingham
+3822,j. bolomboy,asv,Center,C,Joel Bolomboy
+4808,b. fernando,efs,Center,C,Bruno Fernando
+11511,c. duarte,kba,Guard,SG,Chris Duarte
+11516,j. crowder,asv,Forward,SF,Jae Crowder
+11519,h. besson,asv,Guard,PG,Hugo Besson
+3779,k. sloukas,pao,Guard,PG,Kostas Sloukas
+3792,j. loyd,efs,Guard,SG,Jordan Loyd
+11517,t. washington,asv,Guard,PG,TyTy Washington
+3864,t. luwawu-cabarrot,rmb,Forward,SF,Timothe Luwawu-Cabarrot
+7237,n. reuvers,vbc,Forward,PF,Nate Reuvers
+7269,a. wiley,bay,Center,C,Austin Wiley
+3838,c. malcolm,efs,Forward,SF,Collin Malcolm
+8762,j. rhoden,pbb,Guard,SF,Jared Rhoden
+11503,m. beauchamp,bay,Forward,SF,MarJon Beauchamp
+3884,n. sako,vbc,Center,C,Neal Sako
+3946,a. obst,bay,Guard,SG,Andi Obst
+11529,a. johnson,pbb,Forward,PF,Alize Johnson
+3841,t. satoransky,hta,Guard,PG,Tomas Satoransky
+11512,a. lawson,kba,Guard,SG,AJ Lawson
+3934,i. bonga,pao,Forward,SF,Isaac Bonga
+7194,c. okeke,rmb,Forward,PF,Chuma Okeke
+7268,r. cole,mil,Guard,PG,RJ Cole
+7226,a. dokossi,pbb,Center,PF,Allan Dokossi
+11508,j. toppin,hta,Forward,PF,Jacob Toppin
+3859,v. lucic,bay,Forward,SF,Vladimir Lucic
+3925,d. hall,mil,Guard,SF,Devon Hall
+8463,k. jones,efs,Center,C,Kai Jones
+11505,j. juzang,fbt,Forward,SF,Johnny Juzang
+7338,b. gach,asv,Forward,SF,Both Gach
+11501,t. martin,bar,Forward,SF,Tyrese Martin
+3851,a. feliz,rmb,Guard,PG,Andres Feliz
+11489,j. burnell,mil,Forward,SF,Jason Burnell
+11518,m. dossou-yovo,asv,Forward,PF,Mathis Dossou-Yovo
+3860,d. booker,mil,Center,C,Devin Booker
+11530,m. pereira,pbb,Forward,SF,Maozinha Pereira
+3815,t. forrest,fbt,Guard,PG,Trent Forrest
+4108,d. stewart,kba,Guard,SG,DJ Stewart
+7203,m. norris,bay,Forward,PF,Miles Norris
+3853,j. grant,pao,Guard,PG,Jerian Grant
+3856,i. cordinier,efs,Guard,SF,Isaia Cordinier
+11534,o. sarr,rmb,Center,C,Olivier Sarr
+3801,n. melli,fbt,Forward,PF,Nicolo Melli
+3875,m. guduric,mil,Guard,SG,Marko Guduric
+3892,r. jokubaitis,bay,Guard,PG,Rokas Jokubaitis
+4257,j. pradilla,rmb,Forward,PF,Jaime Pradilla
+11499,t. evbuomwan,bar,Forward,PF,Tosan Evbuomwan
+11513,d. baugh,kba,Guard,PG,Damion Baugh
+11536,d. jones,rmb,Center,C,Damian Jones
+8714,k. simmons,kba,Guard,PG,Kobi Simmons
+3881,l. bolmaro,mil,Guard,SG,Leandro Bolmaro
+3973,j. parra,bar,Forward,SF,Joel Parra
+3957,o. da silva,bay,Forward,PF,Oscar da Silva
+8727,b. key,fbt,Forward,PF,Braxton Key
+11490,g. mathews,mil,Guard,SG,Garrison Mathews
+11538,m. gueye,vbc,Forward,PF,Mo Gueye
+3831,d. thompson,mil,Guard,PG,Darius Thompson
+11488,s. yusta,efs,Forward,SF,Santi Yusta
+11500,s. umude,bar,Guard,SG,Stanley Umude
+7210,o. moore,vbc,Guard,SG,Omari Moore
+7215,d. osetkowski,vbc,Forward,C,Dylan Osetkowski
+11537,g. corbalan,vbc,Guard,PG,Gonzalo Corbalan
+3803,g. deck,rmb,Forward,SF,Gaby Deck
+4251,b. badio,pao,Guard,PG,Brancou Badio
+12145,n. smith jr,rmb,Guard,SG,Nick Smith Jr.
+4195,j. jessup,bay,Guard,SF,Justinian Jessup
+7422,e. osmani,efs,Forward,PF,Ercan Osmani
+3797,m. fall,pao,Center,C,Moustapha Fall
+3883,j. voigtmann,bay,Center,PF,Johannes Voigtmann
+4758,p. dozier,efs,Guard,SF,PJ Dozier
+11502,o. nkamhoua,bar,Forward,PF,Olivier Nkamhoua
+3818,b. caboclo,hta,Center,PF,Bruno Caboclo
+3960,t. blatt,hta,Guard,PG,Tamir Blatt
+11535,m. shulga,rmb,Guard,SG,Max Shulga
+11509,e. german,hta,Guard,PG,Eugene German
+3917,k. baldwin,bay,Guard,PG,Kamar Baldwin
+7243,n. sestina,asv,Forward,PF,Nate Sestina
+3828,g. papagiannis,efs,Center,C,Georgios Papagiannis
+3992,t. tarpey,pbb,Guard,SF,Terry Tarpey
+4073,t. odiase,hta,Center,C,Tai Odiase
+3826,f. ntilikina,pbb,Guard,PG,Frank Ntilikina
+3869,m. jantunen,rmb,Forward,PF,Mikael Jantunen
+4129,m. cale,asv,Guard,SF,Myles Cale
+11520,y. pons,asv,Forward,SF,Yves Pons
+3836,k. mitoglou,pao,Forward,PF,Konstantinos Mitoglou
+4159,k. carrington,hta,Guard,PG,Khadeen Carrington
+4212,y. makoundou,bar,Center,PF,Yoan Makoundou
+3975,s. herrera,pbb,Guard,PG,Sebastian Herrera
+4167,i. wainright,hta,Forward,PF,Ish Wainright
+7238,r. kurucs,kba,Forward,SF,Rodions Kurucs
+7390,t. jensen,bay,Guard,SG,Tobias Jensen
+8834,c. silva,fbt,Center,PF,Chris Silva
+11558,j. minaya,bar,Forward,SF,Justin Minaya
+3967,d. brizuela,bar,Guard,SG,Dario Brizuela
+7378,a. ubal,bar,Guard,SG,Agustin Ubal
+7234,y. sima,vbc,Center,C,Yankuba Sima
+11506,i. sargiunas,fbt,Guard,SF,Ignas Sargiunas
+7232,b. massa,asv,Forward,C,Bodian Massa
+3991,a. abalde,rmb,Forward,SF,Alberto Abalde
+3927,d. hommes,pbb,Forward,PF,Daulton Hommes
+3835,u. garuba,rmb,Center,PF,Usman Garuba
+3915,m. spagnolo,kba,Guard,PG,Matteo Spagnolo
+4258,j. puerto,vbc,Guard,SF,Josep Puerto
+7223,c. frisch,kba,Forward,PF,Clement Frisch
+4215,m. heidegger,hta,Guard,SG,Max Heidegger
+4234,t. ennis,hta,Guard,PG,Tyler Ennis
+3936,n. rogkavopoulos,pao,Forward,SF,Nikos Rogkavopoulos
+4156,j. morgan,pbb,Forward,SF,Jeremy Morgan
+3985,d. lighty,asv,Forward,SF,David Lighty
+4061,e. mantzoukas,pao,Forward,PF,Eleftherios Mantzoukas
+7231,b. dessert,efs,Center,C,Brice Dessert
+11521,m. fodzo dada,asv,Guard,PG,Marc-Owen Fodzo Dada
+8644,s. joksimovic,kba,Forward,SF,Stefan Joksimovic
+3916,g. procida,rmb,Forward,SG,Gabriele Procida
+4005,e. jackson,asv,Forward,SG,Edwin Jackson
+11541,a. cardenas,vbc,Guard,PG,Alvaro Cardenas
+4698,o. bitim,fbt,Forward,SF,Onuralp Bitim
+3896,j. nunez,bar,Guard,PG,Juan Nunez
+3972,j. hollatz,bay,Guard,PG,Justus Hollatz
+3977,s. llull,rmb,Guard,PG,Sergio Llull
+3984,s. sanli,fbt,Center,C,Sertac Sanli
+3986,n. giffey,bay,Forward,SF,Niels Giffey
+3997,s. tonut,mil,Guard,SF,Stefano Tonut
+4000,m. mahmutoglu,fbt,Guard,SG,Melih Mahmutoglu
+4007,e. yilmaz,efs,Forward,SF,Erkan Yilmaz
+4009,o. diop,mil,Center,PF,Ousmane Diop
+4013,d. flaccadori,mil,Guard,PG,Diego Flaccadori
+4016,n. akele,mil,Forward,SF,Nicola Akele
+4019,p. kalaitzakis,pao,Guard,SF,Panagiotis Kalaitzakis
+4026,b. yildizli,efs,Forward,SF,Burakcan Yildizli
+4038,d. moraitis,pao,Guard,PG,Dimitris Moraitis
+4165,t. ginat,hta,Forward,PF,Tomer Ginat
+4174,g. palatin,hta,Guard,PG,Guy Palatin
+4175,o. blayzer,hta,Forward,SF,Oz Blayzer
+4551,b. timor,hta,Guard,PG,Bar Timor
+7245,d. mutaf,efs,Guard,SG,David Mutaf
+7254,i. segev,hta,Center,C,Itay Segev
+9062,k. fischer,bay,Forward,SF,Killian Fischer
+11540,m. saint-supery,vbc,Guard,SG,Mario Saint-Supery
+11542,l. mari,vbc,Guard,SG,Lucas Mari
+4688,l. walker iv,bjk,Guard,SG,
+13930,c. koloko,czv,Center,C,
+4884,j. clark iii,mta,Guard,PG,
+11547,w. moore,vir,Guard,SG,
+11494,p. baldwin jr,czv,Center,C,
+13947,j. konchar,oly,Forward,SF,
+3788,k. evans,zal,Guard,PG,
+13936,r. franks,par,Forward,PF,
+13935,a. reeves,par,Guard,SG,
+11525,a. karagiannidis,oly,Center,C,
+3947,b. dunston,oly,Center,C,
+3968,b. sy,par,Forward,PF,
+7347,g. papas,oly,Guard,SG,
+8769,u. danilovic,par,Forward,SF,
+11533,u. mijailovic,par,Forward,SF,
+12466,y. aksu,bjk,Guard,PG,
+12470,g. bourneles,oly,Guard,SG,
+3768,m. lessort,pao,Center,C,
+3773,n. mirotic,vbc,Forward,PF,
+8815,c. payne,efs,Guard,PG,
+7258,d. russell,efs,Guard,PG,
+13948,d. powell,fbt,Center,C,
+4192,m. santos,kba,Center,C,
+7229,m. faye,pbb,Center,C,
+3980,a. balcerowski,bar,Center,C,
+3862,j. rivero,vbc,Center,C,
+3922,j. begarin,asv,Forward,SF,
+7219,a. m'baye,pbb,Forward,PF,
+4546,j. ayayi,pbb,Guard,SG,
+3933,l. cavaliere,pbb,Forward,PF,
+4012,g. ricci,mil,Forward,SF,
+7250,i. kouzeloglou,pao,Forward,C,
+8677,p. souza,kba,Forward,SF,
+8770,r. fenemen,efs,Guard,SG,
+9006,c. vossenberg,bay,Guard,SG,
+12465,d. karutasu,efs,Forward,SF,
+12467,a. susic,bay,Guard,SG,
+12468,n. jerkic,bay,Guard,SG,
+12469,t. alves de souza,kba,Center,C,
+12471,i. varvaritis,pao,Guard,SG,
+12517,a. kone,bar,Center,C,
