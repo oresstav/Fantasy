@@ -6,9 +6,9 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 from data_fetching import (get_latest_week, get_matchday_data, get_next_week_opponents,
-                           dropped_position_labels)
+                           get_current_prices, get_price_history, dropped_position_labels)
 from features import (POSITION_ORDER, MANUAL_FILE, load_positions, attach_positions,
-                      export_missing_positions,
+                      export_missing_positions, apply_current_prices,
                       build_projection, predict, fit_params, DEFAULT_PARAMS)
 from history import update_history
 
@@ -28,7 +28,9 @@ sns.set_style("whitegrid")
 # 1️⃣ Δεδομένα
 # =====================================
 
-latest_week = LATEST_WEEK_OVERRIDE or get_latest_week()
+# latest_week = LATEST_WEEK_OVERRIDE or get_latest_week()
+latest_week = 11
+
 if latest_week is None:
     raise Exception("Δεν βρέθηκε διαθέσιμη αγωνιστική.")
 next_week = latest_week + 1
@@ -72,6 +74,9 @@ window = all_data[all_data["week"] > latest_week - N_WEEKS_AGO]
 proj, wdef = build_projection(window, next_opps, DECAY_FACTOR_1, DECAY_FACTOR_2)
 proj["expected_score"] = predict(proj, params)
 
+# Τρέχουσες τιμές (cr): όχι αυτές της τελευταίας συμμετοχής του κάθε παίκτη
+proj = apply_current_prices(proj, get_current_prices(next_week), get_price_history())
+
 wdef["next_opponent"] = wdef["opponent_team_name"].map(next_opps)
 wdef = wdef.dropna(subset=["next_opponent"])
 wdef.to_csv("data/next_week_defensive_targets.csv", index=False, sep=";")
@@ -104,7 +109,7 @@ for pos in POSITION_ORDER:
 # =====================================
 
 pd.set_option("display.width", 200)
-cols = ["player_name", "team_name", "next_opponent", "cr", "average_points",
+cols = ["player_name", "team_name", "next_opponent", "cr", "cr_chg", "average_points",
         "matchup_edge", "form", "expected_score"]
 for pos in POSITION_ORDER:
     print(f"\n🔥 Top 8 {pos}")

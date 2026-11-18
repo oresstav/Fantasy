@@ -148,3 +148,74 @@ def fit_params(hist, init=DEFAULT_PARAMS, min_rows=300):
     if not (0.5 <= X <= 1.6 and -1 <= B <= 3 and -1 <= C <= 2):
         return init, False
     return tuple(float(v) for v in res.x), True
+
+
+def _agreement(pairs):
+    pairs = pairs[pairs["plus"].abs() >= 0.1]          # όσοι δεν άλλαξαν τιμή "συμφωνούν" πάντα: δεν μετράνε
+    if pairs.empty:
+        return float("nan"), 0
+    ok = (pairs["cr_next"] - (pairs["cr"] + pairs["plus"])).abs() <= 0.051
+    return float(ok.mean()), len(pairs)
+
+
+def apply_current_prices(proj, prices_now, price_hist):
+    """
+    Αντικαθιστά το cr με την τρέχουσα τιμή. Το price_hist έχει τιμές ΟΛΩΝ των παικτών ανά εβδομάδα,
+    και όσων δεν έπαιξαν (η τιμή τους αλλάζει κι αυτή).
+      * Ελέγχεται αν ισχύει  cr(εβδομάδα w+1) = cr(w) + plus(w)  (>= 80%).
+      * Αν ισχύει: εκτίμηση = cr + plus της ΠΙΟ ΠΡΟΣΦΑΤΗΣ εγγραφής του παίκτη (όχι της τελευταίας συμμετοχής).
+      * Η τιμή από το API του επόμενου matchday προτιμάται όταν συμφωνεί με αυτή τη σχέση.
+    """
+    h = price_hist.sort_values(["player_id", "week"]).copy()
+    last = (h.groupby("player_id").agg(cr_last=("cr", "last"), plus_last=("plus", "last"),
+                                       week_last=("week", "last")).reset_index())
+
+    # --- Επαλήθευση σχέσης: μόνο ΣΥΝΕΧΟΜΕΝΕΣ εβδομάδες ---
+    h["cr_next"] = h.groupby("player_id")["cr"].shift(-1)
+    h["week_next"] = h.groupby("player_id")["week"].shift(-1)
+    pairs = h[h["week_next"] == h["week"] + 1]
+    agree_hist, n_hist = _agreement(pairs)
+    didnt_play = pairs["pdk"].fillna(0) == 0
+    agree_play, n_play = _agreement(pairs[~didnt_play])
+    agree_dnp, n_dnp = _agreement(pairs[didnt_play])
+
+    p = (proj.drop(columns=["cr"]).merge(last, on="player_id", how="left")
+         .merge(prices_now, on="player_id", how="left"))
+
+    both = p.dropna(subset=["cr_now", "cr_last", "plus_last"])
+    both = both[both["plus_last"].abs() >= 0.1]
+    agree_api = (float(((both["cr_now"] - (both["cr_last"] + both["plus_last"])).abs() <= 0.051).mean())
+                 if len(both) else float("nan"))
+
+    if agree_hist == agree_hist:                       # (x == x) -> όχι NaN
+        use_plus = agree_hist >= 0.8
+    else:
+        use_plus = agree_api == agree_api and agree_api >= 0.8
+
+    estimate = p["cr_last"] + p["plus_last"].fillna(0)
+    api_stale = use_plus and agree_api == agree_api and agree_api < 0.8
+
+    if use_plus and api_stale:
+        p["cr"] = estimate
+        source = "εκτίμηση cr + plus της πιο πρόσφατης εγγραφής (το API διαφωνεί με τη σχέση του ιστορικού)"
+    elif use_plus:
+        p["cr"] = p["cr_now"].fillna(estimate)
+        source = "API, και cr + plus της πιο πρόσφατης εγγραφής όπου λείπει"
+    else:
+        p["cr"] = p["cr_now"].fillna(p["cr_last"])
+        source = "API, αλλιώς τελευταία γνωστή τιμή (δεν επαληθεύτηκε σχέση με το plus)"
+    p["cr"] = p["cr"].round(1)
+    p["cr_chg"] = (p["cr"] - p["cr_last"]).round(1)
+
+    latest = int(h["week"].max()) if len(h) else 0
+    n_old = int((p["week_last"] < latest).sum())
+    n_now = int(p["cr_now"].notna().sum())
+    print(f"\nΤιμές: {n_now}/{len(p)} παίκτες με τιμή από το API. Πηγή τιμών: {source}.")
+    if n_hist:
+        print(f"Έλεγχος ιστορικού (συνεχόμενες εβδομάδες): cr(w+1) = cr(w) + plus(w) στο {agree_hist:.0%} των {n_hist} ζευγών")
+        print(f"   - όπου ο παίκτης έπαιξε: {agree_play:.0%} ({n_play}) | όπου ΔΕΝ έπαιξε: {agree_dnp:.0%} ({n_dnp})")
+        if n_dnp >= 20 and agree_dnp == agree_dnp and agree_dnp < 0.8:
+            print("   ⚠️  Για παίκτες που δεν έπαιξαν, το plus δεν εξηγεί τις αλλαγές τιμής -> οι τιμές τους μπορεί να μην είναι σωστές.")
+    print(f"Παίκτες χωρίς εγγραφή στην τελευταία εβδομάδα ({latest}) του API: {n_old}/{len(p)} (η τιμή τους είναι από παλαιότερη εβδομάδα).")
+    print(f"Τιμές που άλλαξαν σε σχέση με την πιο πρόσφατη εγγραφή: {int((p['cr_chg'] != 0).sum())}.")
+    return p.drop(columns=["cr_now", "plus_last", "week_last"])

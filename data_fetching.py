@@ -51,10 +51,11 @@ def _headers():
     return h
 
 _stats_cache = {}
+_price_cache = {}      # τιμές ΟΛΩΝ των παικτών (και όσων δεν έπαιξαν) ανά εβδομάδα
 _schedule_cache = {}
 
 # Οι ΟΛΟΚΛΗΡΩΜΕΝΕΣ εβδομάδες αποθηκεύονται εδώ και δεν ξανακατεβαίνουν
-CACHE_DIR = os.path.join("data", "cache", f"v2_c{COMPETITION_ID}_s{SCHEDULE_ID}_o{WEEK_OFFSET}")
+CACHE_DIR = os.path.join("data", "cache", f"v4_c{COMPETITION_ID}_s{SCHEDULE_ID}_o{WEEK_OFFSET}")
 
 
 class ApiError(RuntimeError):
@@ -159,8 +160,9 @@ def fetch_matchday_stats(matchday_id, stats_type="avg", active_only=ACTIVE_ONLY)
             "search": "", "teams": "", "quotations": "0,30",
             "page": page, "per_page": PER_PAGE,
             "sort_by": "fpt", "sort_order": "desc",
-            "active_players": str(active_only).lower(),
         }
+        if active_only is not None:                 # None = χωρίς φίλτρο (όλοι οι παίκτες)
+            params["active_players"] = str(active_only).lower()
         payload = _get_json(STATS_URL, params=params)
         if payload is None and frames:
             raise ApiError(f"Μισά δεδομένα για matchday {matchday_id}: απέτυχε η σελίδα {page}.")
@@ -259,6 +261,7 @@ def _standardize(df):
         "position_group": df["position"],                       # Guard / Forward / Center
         "pdk":            df["fpt"],
         "cr":             df["quotation"],
+        "plus":           df["plus"] if "plus" in df.columns else float("nan"),   # μεταβολή τιμής
         "min":            float("nan"),                         # δεν υπάρχει στο νέο API
     })
 
@@ -289,13 +292,18 @@ def _did_not_play(raw):
     return (raw["fpt"].fillna(0) == 0) & (raw[cols].fillna(0).abs().sum(axis=1) == 0)
 
 
+def _price_path(week):
+    return os.path.join(CACHE_DIR, f"prices_week_{week}.csv")
+
+
 def get_matchday_data(week):
     if week in _stats_cache:
         return _stats_cache[week].copy()
 
-    path = _stats_path(week)
-    if os.path.exists(path):
+    path, ppath = _stats_path(week), _price_path(week)
+    if os.path.exists(path) and os.path.exists(ppath):
         _stats_cache[week] = _players_only(pd.read_csv(path))
+        _price_cache[week] = pd.read_csv(ppath)
         return _stats_cache[week].copy()
 
     teams_played = played_teams(week)
@@ -306,6 +314,12 @@ def get_matchday_data(week):
     if raw.empty:
         return pd.DataFrame()
 
+    # Τιμές: ΟΛΟΙ οι παίκτες (και όσοι δεν έπαιξαν) - η τιμή τους αλλάζει κι αυτή
+    std_all = _players_only(_standardize(raw))
+    _price_cache[week] = (std_all[["player_id", "cr", "plus", "pdk"]]
+                          .dropna(subset=["cr"]).drop_duplicates("player_id").assign(week=week))
+
+    # Στατιστικά: μόνο όσοι έπαιξαν
     raw = raw[~_did_not_play(raw)]
     df = _players_only(_standardize(raw)).dropna(subset=["pdk"])
     df = df[df["team_name"].isin(teams_played)].copy()   # μόνο όσοι έπαιξαν ήδη
@@ -320,7 +334,16 @@ def get_matchday_data(week):
     if _is_complete(_schedule(week)):         # στον δίσκο μόνο αν παίχτηκαν ΟΛΟΙ οι αγώνες
         os.makedirs(CACHE_DIR, exist_ok=True)
         df.to_csv(path, index=False)
+        _price_cache[week].to_csv(ppath, index=False)
     return df.copy()
+
+
+def get_price_history():
+    """Τιμές (cr, plus) όλων των παικτών για κάθε εβδομάδα που έχει φορτωθεί με get_matchday_data."""
+    frames = [df for _, df in sorted(_price_cache.items())]
+    if not frames:
+        return pd.DataFrame(columns=["player_id", "cr", "plus", "pdk", "week"])
+    return pd.concat(frames, ignore_index=True)
 
 
 def get_latest_fantasy_points(week):
@@ -338,3 +361,28 @@ def get_latest_week(max_search=MAX_WEEKS):
             break
         latest = week
     return latest
+
+
+def get_current_prices(next_week):
+    """
+    Τρέχουσες τιμές (cr) από το stats API του ΕΠΟΜΕΝΟΥ matchday. Δοκιμάζει:
+      1) active_players=true  (ξέρουμε ότι δουλεύει και για μελλοντικό matchday)
+      2) χωρίς φίλτρο         (όλοι οι παίκτες, αν το API το δέχεται)
+    και ενώνει τα αποτελέσματα. Δεν αποθηκεύεται στην cache.
+    """
+    frames = []
+    for active in (True, None):
+        label = "active_players=true" if active else "χωρίς φίλτρο"
+        try:
+            raw = fetch_matchday_stats(next_week + WEEK_OFFSET, active_only=active)
+        except ApiError as e:
+            print(f"⚠️  Τιμές ({label}): {e}")
+            continue
+        print(f"Τιμές API ({label}): {len(raw)} γραμμές για matchday {next_week + WEEK_OFFSET}")
+        if not raw.empty:
+            frames.append(_players_only(_standardize(raw))[["player_id", "cr"]])
+
+    if not frames:
+        return pd.DataFrame(columns=["player_id", "cr_now"])
+    return (pd.concat(frames, ignore_index=True).rename(columns={"cr": "cr_now"})
+            .dropna().drop_duplicates("player_id"))
